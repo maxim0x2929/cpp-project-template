@@ -1,96 +1,169 @@
-# C++ Projetc Template
-Simple and minimalistic C++ project templet to kickstart a project.
+# C++ Project Template
 
-## Style guide
-https://google.github.io/styleguide/cppguide.html
+A simple and minimalistic C++ project template to kickstart your C++ development.
+Includes a basic structure, style enforcement, static analysis, unit testing, and a convenient `Makefile` workflow.
 
-### files 
-hello.cpp
-hello.hpp
-hello_world.hpp
+---
 
-### Classes
+## 📚 Style Guide
 
-### Functions
+This project follows the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html) to maintain consistent and clean code.
 
-### Vriables
+---
 
-## Prerequisite
-```
+## ✅ Prerequisites
+
+Before using this template, install the following tools:
+
+```bash
 sudo apt-get install -y astyle
 sudo apt-get install -y cppcheck
 ```
 
-## Initiate project
-```
+---
+
+## 🚀 Usage
+
+### Initialize the Project
+
+Sets up the initial folder structure (e.g., build directory, etc.)
+
+```bash
 make init
 ```
 
-## Compile code
-```
+### Compile the Code
+
+```bash
 make build
 ```
 
-## Run code
-```
+### Run the Executable
+
+```bash
 make run
 ```
 
-## Clean
-```
+### Clean Build Files
+
+```bash
 make clean
 ```
 
+---
 
-## Unit tests
-Create a hpp unit test file starting with Test_<>.
-Include the TestBase.hpp in your test file.
-define the unit test file with the macro UNIT_TEST(<>)
-Creat as many tests as youd like with macro TEST(<>), note that the name must be a valid function name and be unique
-include you file in the main.cpp file at the top #inlcude "Test_<>.hpp"
-Run the tests using the make command unit-test
+## 🧪 Unit Tests
 
-## Format
+Unit tests are written using a simple macro-based testing framework included in the template.
+
+### Creating a Test File
+
+1. Create a new file named `Test_<YourTestName>.hpp`.
+
+2. Include the base test header:
+
+   ```cpp
+   #include "TestBase.hpp"
+   ```
+
+3. Define your test suite using the `UNIT_TEST(<TestName>)` macro.
+
+4. Add your test cases using the `TEST(<FunctionName>)` macro.
+
+   * Names must be valid function names and must be unique.
+
+### Example
+
+```cpp
+UNIT_TEST(MyMathTest)
+
+TEST(Addition) {
+    assert(2 + 2 == 4);
+}
+
+TEST(Subtraction) {
+    assert(5 - 3 == 2);
+}
 ```
+
+5. Include your test file in `main.cpp` at the top:
+
+```cpp
+#include "Test_MyMathTest.hpp"
+```
+
+### Run Unit Tests
+
+```bash
+make unit-test
+```
+
+---
+
+## 🎨 Format Code
+
+Automatically format all source files using AStyle:
+
+```bash
 make format
 ```
 
-## Analyse
-```
+---
+
+## 🔍 Analyze Code
+
+Run static analysis with Cppcheck:
+
+```bash
 make analyse
 ```
 
-## Git workflow
+---
 
-### How to commit changes
+## 🌱 Git Workflow
+
+### Create a Branch
+
+```bash
+git checkout -b "dev/<branch-name>"
 ```
-git add <>
+
+or
+
+```bash
+git branch dev/<branch-name>
+git checkout dev/<branch-name>
+```
+
+### Commit Changes
+
+```bash
+git add <file(s)>
 git commit -m "<commit message>"
 git push
 ```
 
-### How to update
-```
+### Update Local Repository
+
+```bash
 git pull
 ```
 
-### Create branch
-```
-git checkout -b "<branch name>"
-or
-git branch <branch name>
-git checkout <branch name>
-```
+### Merge a Branch
 
-### How to merge branch
-```
+```bash
 git checkout main
 git pull
-git merge -m "<merge message>" <branch name>
+git merge -m "<merge message>" dev/<branch-name>
 git push
 ```
 
-## Naming convention
+---
 
-Branches should be named dev/\<branch name\> \
-cpp and hpp
+## 🧾 Naming Conventions
+
+* **Branches**: `dev/<feature-or-topic-name>`
+* **Files**: Use lowercase and underscore for filenames (e.g., `hello_world.hpp`)
+* **Classes**: PascalCase (e.g., `HelloWorld`)
+* **Variables/Functions**: camelCase (e.g., `printMessage`, `messageText`)
+* **Constants**: UPPER\_CASE\_WITH\_UNDERSCORES (e.g., `MAX_BUFFER_SIZE`)
