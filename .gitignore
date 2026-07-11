@@ -1,6 +1,9 @@
 # Prerequisites
 *.d
 
+# astyle backup files
+*.orig
+
 # Compiled Object files
 *.slo
 *.lo

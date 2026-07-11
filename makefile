@@ -83,6 +83,6 @@ analyse: check-cppcheck
 	$(TESTDIR)/*.cpp $(TESTDIR)/*.hpp
 
 format: check-astyle
-	@astyle --style=google --indent=spaces=4 \
+	@astyle --style=google --indent=spaces=4 --suffix=none \
 	$(DIR)/*.cpp $(DIR)/*.hpp \
 	$(TESTDIR)/*.cpp $(TESTDIR)/*.hpp
