@@ -78,6 +78,7 @@ unit-tests: $(UTEST)
 analyse: check-cppcheck
 	@cppcheck --enable=all --inconclusive --$(STD) --quiet \
 	--suppress=unusedFunction --suppress=missingInclude \
+	--suppress=missingIncludeSystem --suppress=checkersReport \
 	$(DIR)/*.cpp $(DIR)/*.hpp \
 	$(TESTDIR)/*.cpp $(TESTDIR)/*.hpp
 

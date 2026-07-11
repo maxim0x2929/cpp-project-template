@@ -188,9 +188,9 @@ struct is_equality_comparable : std::false_type {};
 template <typename First, typename Second>
 using enable_if_equality_comparable = typename std::enable_if<
                                       std::is_same<bool, decltype(std::declval<First>() ==
-                                              std::declval<Second>())>::value and
+                                          std::declval<Second>())>::value and
                                       std::is_same<bool, decltype(std::declval<First>() !=
-                                              std::declval<Second>())>::value and
+                                          std::declval<Second>())>::value and
                                       (!std::is_array<typename std::remove_reference<First>::type>::value or
                                        !std::is_array<typename std::remove_reference<Second>::type>::value),
                                       void>::type;
