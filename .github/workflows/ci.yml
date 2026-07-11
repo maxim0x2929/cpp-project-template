@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-test-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ make astyle cppcheck
+
+      - name: Init build dirs
+        run: make init
+
+      - name: Build
+        run: make build
+
+      - name: Unit tests
+        run: make unit-tests
+
+      - name: Static analysis (cppcheck)
+        run: make analyse
+
+      - name: Format check (astyle)
+        run: |
+          make format
+          git diff --exit-code
