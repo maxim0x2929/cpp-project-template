@@ -212,30 +212,30 @@ bool safe_not_equals_helper(const First& first, const Second& second) {
 }
 
 // Allow size_t to correctly be compared to int.
-bool safe_equals_helper(std::size_t first, int second) {
+inline bool safe_equals_helper(std::size_t first, int second) {
     return std::cmp_equal(first, second);;
 }
-bool safe_equals_helper(int first, std::size_t second) {
+inline bool safe_equals_helper(int first, std::size_t second) {
     return std::cmp_equal(first, second);;
 }
-bool safe_not_equals_helper(std::size_t first, int second) {
+inline bool safe_not_equals_helper(std::size_t first, int second) {
     return std::cmp_not_equal(first, second);
 }
-bool safe_not_equals_helper(int first, std::size_t second) {
+inline bool safe_not_equals_helper(int first, std::size_t second) {
     return std::cmp_not_equal(first, second);
 }
 
 // Allow unsigned int to correctly be compared to int.
-bool safe_equals_helper(unsigned int first, int second) {
+inline bool safe_equals_helper(unsigned int first, int second) {
     return std::cmp_equal(first, second);
 }
-bool safe_equals_helper(int first, unsigned int second) {
+inline bool safe_equals_helper(int first, unsigned int second) {
     return std::cmp_equal(first,second);
 }
-bool safe_not_equals_helper(unsigned int first, int second) {
+inline bool safe_not_equals_helper(unsigned int first, int second) {
     return std::cmp_not_equal(first, second);
 }
-bool safe_not_equals_helper(int first, unsigned int second) {
+inline bool safe_not_equals_helper(int first, unsigned int second) {
     return std::cmp_not_equal(first, second);
 }
 
@@ -277,7 +277,7 @@ void assert_not_equal(First&& first, Second&& second, int line_number,
     throw TestFailure(reason.str(), line_number, assertion_text);
 }
 
-void assert_true(bool value, int line_number, const char* assertion_text) {
+inline void assert_true(bool value, int line_number, const char* assertion_text) {
     if (value) {
         return;
     }
@@ -286,7 +286,7 @@ void assert_true(bool value, int line_number, const char* assertion_text) {
     throw TestFailure(reason.str(), line_number, assertion_text);
 }
 
-void assert_false(bool value, int line_number, const char* assertion_text) {
+inline void assert_false(bool value, int line_number, const char* assertion_text) {
     if (not value) {
         return;
     }

@@ -21,8 +21,12 @@ OBJDIR = build/source_obj
 SRC := $(shell find $(DIR) -type f -name "*.cpp")
 OBJ := $(subst $(DIR),$(OBJDIR),$(SRC:.cpp=.o))
 
+# App object files usable by tests (everything except main.o, which defines its
+# own main() and would clash with the test runner's main()).
+APP_LIB_OBJ := $(filter-out $(OBJDIR)/main.o,$(OBJ))
+
 $(OBJDIR)/%.o: $(DIR)/%.cpp
-	$(CXX) $(CXXFLAGS) -c $< -o $@ 
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 $(APP): $(OBJ)
 	$(CXX) $(CXXFLAGS) -o $@ $^
@@ -37,9 +41,9 @@ TEST := $(shell find $(TESTDIR) -type f -name "*.cpp")
 TESTOBJ := $(subst $(TESTDIR),$(TESTOBJDIR),$(TEST:.cpp=.o))
 
 $(TESTOBJDIR)/%.o: $(TESTDIR)/%.cpp
-	@$(CXX) $(CXXFLAGS) -c $< -o $@
+	@$(CXX) $(CXXFLAGS) -I$(DIR) -c $< -o $@
 
-$(UTEST): $(TESTOBJ)
+$(UTEST): $(TESTOBJ) $(APP_LIB_OBJ)
 	$(CXX) $(CXXFLAGS) -o $@ $^
 
 ###################
