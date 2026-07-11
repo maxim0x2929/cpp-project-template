@@ -186,14 +186,14 @@ template <typename First, typename Second, typename = void>
 struct is_equality_comparable : std::false_type {};
 
 template <typename First, typename Second>
-using enable_if_equality_comparable = typename std::enable_if<
-                                      std::is_same<bool, decltype(std::declval<First>() ==
-                                          std::declval<Second>())>::value and
-                                      std::is_same<bool, decltype(std::declval<First>() !=
-                                          std::declval<Second>())>::value and
-                                      (!std::is_array<typename std::remove_reference<First>::type>::value or
-                                       !std::is_array<typename std::remove_reference<Second>::type>::value),
-                                      void>::type;
+using enable_if_equality_comparable = std::enable_if_t<
+                                      // First and Second must support both == and != and yield bool.
+                                      std::is_same_v<bool, decltype(std::declval<First>() == std::declval<Second>())> and
+                                      std::is_same_v<bool, decltype(std::declval<First>() != std::declval<Second>())> and
+                                      // ...and at least one is not a raw array (arrays decay misleadingly).
+                                      (not std::is_array_v<std::remove_reference_t<First>> or
+                                       not std::is_array_v<std::remove_reference_t<Second>>),
+                                      void>;
 
 template <typename First, typename Second>
 struct is_equality_comparable<First, Second,
