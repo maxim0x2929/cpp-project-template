@@ -47,10 +47,21 @@ $(UTEST): $(TESTOBJ) $(APP_LIB_OBJ)
 	$(CXX) $(CXXFLAGS) -o $@ $^
 
 ###################
+#### DEP CHECKS ###
+###################
+check-cppcheck:
+	@command -v cppcheck >/dev/null 2>&1 || echo "Warning: cppcheck not found"
+
+check-astyle:
+	@command -v astyle >/dev/null 2>&1 || echo "Warning: astyle not found"
+
+check-deps: check-cppcheck check-astyle
+
+###################
 #### FUNCTIONS ####
 ###################
-init:
-	mkdir build build/source_obj build/test_obj
+init: check-deps
+	mkdir -p build build/source_obj build/test_obj
 
 build: $(APP)
 
@@ -64,13 +75,13 @@ clean:
 unit-tests: $(UTEST)
 	@./$(UTEST)
 
-analyse:
+analyse: check-cppcheck
 	@cppcheck --enable=all --inconclusive --$(STD) --quiet \
 	--suppress=unusedFunction --suppress=missingInclude \
 	$(DIR)/*.cpp $(DIR)/*.hpp \
 	$(TESTDIR)/*.cpp $(TESTDIR)/*.hpp
 
-format:
+format: check-astyle
 	@astyle --style=google --indent=spaces=4 \
 	$(DIR)/*.cpp $(DIR)/*.hpp \
 	$(TESTDIR)/*.cpp $(TESTDIR)/*.hpp
